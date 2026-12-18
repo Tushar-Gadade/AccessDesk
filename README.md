@@ -81,12 +81,19 @@ For a manual check, follow the demo above, refresh the page and confirm the deci
 
 This is a local demonstration with a selectable identity. Anyone using it can choose the reviewer profile or change the demo header. Keep it on loopback with fictional data. A shared deployment would require authenticated identities, a trusted membership directory and protected audit storage. The small demo loads the visible list in one response. Larger teams would need pagination and a scheduled expiry worker if timely external actions were required.
 
-## AI development experience
+## AI Development Experience
 
-OpenAI Codex assisted with implementation, test design, debugging and documentation. Code0 activity has not yet been recorded. The entries below are pending independent verification.
+OpenAI Codex assisted with initial implementation, test design, debugging and documentation. Frigga Cloud's Code0 VS Code extension was subsequently used for architecture understanding, backend validation, frontend improvements and automated testing.
 
 | Code0 activity | How it helped | Independent check | Actual outcome |
-| --- | --- | --- | --- |
-| Request lifecycle review | Pending | Pending | Pending |
-| Form validation review | Pending | Pending | Pending |
-| Database integration test | Pending | Pending | Pending |
+|---|---|---|---|
+| Architecture review | Explained MERN architecture, folder structure, API communication and request lifecycle | Reviewed the generated explanation with ChatGPT | Improved understanding of application structure without modifying source code |
+| Backend validation | Identified misleading error messages for incorrect JSON content types | Reviewed Git diff and executed npm test locally | Improved POST and PATCH error handling with 8/8 tests passing |
+| Frontend usability | Added open request indicators, activity empty state and navigation accessibility | Reviewed Git diff and manually verified the resource dropdown | Open request indicator working correctly and frontend build successful as reported by Code0 |
+| Edge case testing | Added missing identity header and boundary value checks | Executed npm test locally and reviewed test changes | All 9 tests passed with zero failures |
+
+### Final Outcome
+
+Code0 helped improve application reliability, usability and test coverage while preserving the existing architecture and visual design.
+
+The automated integration test suite increased from seven to nine tests, with all nine tests passing successfully.
