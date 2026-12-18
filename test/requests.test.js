@@ -67,6 +67,10 @@ test('stores an employee request and scopes the employee list', async () => {
 })
 test('rejects invalid identity, wrong roles, invalid IDs and unknown records', async () => {
   assert.equal((await call('unknown')).status, 401)
+  const anonymous = await fetch(url, {
+    headers: { 'Content-Type': 'application/json' },
+  })
+  assert.equal(anonymous.status, 401)
   assert.equal((await call('alex', 'POST', form)).status, 403)
   const id = (await submit()).data._id
   assert.equal(
@@ -96,6 +100,22 @@ test('validates types, bounds and trimmed text without inserting invalid records
       400,
     )
   assert.equal(await db.requests.countDocuments(), 0)
+})
+test('accepts boundary values for duration and justification', async () => {
+  for (const [resource, days, size] of [
+    ['Figma', 1, 10],
+    ['Slack', 90, 500],
+  ]) {
+    const result = await call('maya', 'POST', {
+      resource,
+      days,
+      justification: 'x'.repeat(size),
+    })
+    assert.equal(result.status, 201)
+    assert.equal(result.data.days, days)
+    assert.equal(result.data.justification.length, size)
+  }
+  assert.equal(await db.requests.countDocuments(), 2)
 })
 test('simultaneous submissions leave exactly one pending record per employee and resource', async () => {
   const results = await Promise.all([submit(), submit()])
