@@ -1,0 +1,27 @@
+{
+  "name": "accessdesk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "esbuild client/main.jsx --bundle --loader:.woff2=file --outdir=public --minify && node -e \"require('fs').copyFileSync('client/index.html','public/index.html')\"",
+    "start": "npm run build && node --env-file-if-exists=.env server/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "esbuild": "^0.25.12",
+    "express": "^5.3.0",
+    "lucide-react": "^0.468.0",
+    "mongodb": "^6.22.0",
+    "mongodb-memory-server-core": "^10.4.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}
