@@ -2,6 +2,17 @@
 
 AccessDesk replaces scattered messages about temporary tool access with a single record of who asked, why, who decided and when approval ends. It tracks approvals only. It never grants permissions in an external service.
 
+## Technologies Used
+
+- MongoDB — Database and data persistence
+- Express.js — Backend API development
+- React.js — Frontend user interface
+- Node.js — Backend JavaScript runtime
+- Esbuild — Frontend bundling
+- Node.js Test Runner — Automated integration testing
+- Git and GitHub — Version control and repository hosting
+- Code0 — AI-assisted development
+
 ![Employee dashboard showing pending, active, rejected and expired requests](docs/requests.png)
 
 ## Run locally
