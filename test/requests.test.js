@@ -37,6 +37,22 @@ async function call(user, method = 'GET', fields, id) {
 const submit = () => call('maya', 'POST', form)
 const approve = (id) => call('alex', 'PATCH', { decision: 'Approved' }, id)
 
+test('explains when the body is not JSON', async () => {
+  const id = (await submit()).data._id
+  for (const method of ['POST', 'PATCH']) {
+    const response = await fetch(url + (method === 'PATCH' ? '/' + id : ''), {
+      method,
+      headers: { 'X-Demo-User': method === 'POST' ? 'maya' : 'alex' },
+      body: JSON.stringify(
+        method === 'POST' ? form : { decision: 'Approved' },
+      ),
+    })
+    assert.equal(response.status, 400)
+    assert.match((await response.json()).error, /Content-Type/)
+  }
+  assert.equal(await db.requests.countDocuments(), 1)
+})
+
 test('stores an employee request and scopes the employee list', async () => {
   const result = await call('maya', 'POST', {
     ...form,

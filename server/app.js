@@ -37,7 +37,10 @@ export function createApp(requests, clock = () => new Date()) {
 
   app.post('/api/requests', async (req, res) => {
     if (req.reviewer) throw problem(403, 'Only employees can request access.')
-    const item = createRequest(req.actor, req.body ?? {}, req.now)
+    // Express 5 leaves req.body undefined when the content type is not JSON.
+    if (req.body === undefined)
+      throw problem(400, 'Send JSON with Content-Type: application/json.')
+    const item = createRequest(req.actor, req.body, req.now)
     await requests.insertOne(item)
     res.status(201).json(item)
   })
@@ -46,7 +49,9 @@ export function createApp(requests, clock = () => new Date()) {
     if (!req.reviewer) throw problem(403, 'Only reviewers can make decisions.')
     if (!ObjectId.isValid(req.params.id))
       throw problem(400, 'Invalid request ID.')
-    const { decision, reason } = req.body ?? {}
+    if (req.body === undefined)
+      throw problem(400, 'Send JSON with Content-Type: application/json.')
+    const { decision, reason } = req.body
     if (!['Approved', 'Rejected'].includes(decision))
       throw problem(400, 'Invalid decision.')
     const _id = new ObjectId(req.params.id)
