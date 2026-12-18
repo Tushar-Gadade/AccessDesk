@@ -111,6 +111,7 @@ function Workspace({ user, switchUser }) {
           <nav>
             <button
               className={!activity ? 'chosen' : ''}
+              aria-pressed={!activity}
               onClick={() => showActivity(false)}
             >
               <Inbox />
@@ -118,6 +119,7 @@ function Workspace({ user, switchUser }) {
             </button>
             <button
               className={activity ? 'chosen' : ''}
+              aria-pressed={activity}
               onClick={() => showActivity(true)}
             >
               <History />
@@ -196,6 +198,9 @@ function Workspace({ user, switchUser }) {
                 <ChevronRight />
               </button>
             ))}
+            {!events.length && (
+              <div className="empty">No activity yet.</div>
+            )}
           </section>
         ) : (
           <>
@@ -307,6 +312,7 @@ function Workspace({ user, switchUser }) {
       {modal && (
         <Details
           item={selected}
+          items={items}
           people={people}
           resources={resources}
           reviewer={reviewer}

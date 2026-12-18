@@ -30,7 +30,15 @@ export function Badge({ status }) {
   )
 }
 
-export function Details({ item, people, resources, reviewer, close, save }) {
+export function Details({
+  item,
+  items,
+  people,
+  resources,
+  reviewer,
+  close,
+  save,
+}) {
   const dialog = useRef()
   const [reject, setReject] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -84,6 +92,9 @@ export function Details({ item, people, resources, reviewer, close, save }) {
                 {Object.entries(resources).map(([name, type]) => (
                   <option key={name} value={name}>
                     {name} · {type}
+                    {items?.some((row) => row.open && row.resource === name)
+                      ? ' · request open'
+                      : ''}
                   </option>
                 ))}
               </select>
